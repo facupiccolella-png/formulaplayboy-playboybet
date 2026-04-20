@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórmula Playboy — Gran Premio de Austin</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --f1-red: #E8002D;
+    --f1-dark: #0A0A0A;
+    --f1-carbon: #151515;
+    --f1-gray: #1E1E1E;
+    --f1-mid: #2A2A2A;
+    --f1-line: #333333;
+    --f1-text: #F0F0F0;
+    --f1-muted: #888888;
+    --f1-white: #FFFFFF;
+    --gold: #D4AF37;
+    --silver: #A8A9AD;
+    --bronze: #CD7F32;
+    --mclaren: #FF8000;
+    --ferrari: #DC0000;
+    --redbull: #3671C6;
+    --mercedes: #27F4D2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--f1-dark);
+    color: var(--f1-text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--f1-carbon);
+    border-bottom: 3px solid var(--f1-red);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--f1-line);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--f1-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%, 15% 50%);
+  }
+
+  .logo-icon span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: white;
+    letter-spacing: -1px;
+  }
+
+  .logo-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--f1-white);
+    line-height: 1;
+  }
+
+  .logo-text h1 span {
+    color: var(--f1-red);
+  }
+
+  .logo-text p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--f1-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .header-meta .round {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--f1-red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .header-meta .venue {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--f1-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .header-meta .country {
+    font-size: 12px;
+    color: var(--f1-muted);
+    letter-spacing: 1px;
+  }
+
+  .header-banner {
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .banner-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .banner-stat .label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--f1-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .banner-stat .value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--f1-white);
+    letter-spacing: 1px;
+  }
+
+  .banner-sep {
+    width: 1px;
+    height: 30px;
+    background: var(--f1-line);
+  }
+
+  .live-pill {
+    margin-left: auto;
+    background: var(--f1-red);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    text-transform: uppercase;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 40px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 36px;
+  }
+
+  .section-header:first-child { margin-top: 0; }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--f1-red);
+    border-left: 3px solid var(--f1-red);
+    padding-left: 10px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--f1-line);
+  }
+
+  /* ─── DRIVER CARDS ─── */
+  .drivers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .driver-card {
+    background: var(--f1-carbon);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .driver-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--team-color, var(--f1-line));
+  }
+
+  .driver-card.mclaren { --team-color: var(--mclaren); }
+  .driver-card.ferrari { --team-color: var(--ferrari); }
+  .driver-card.redbull { --team-color: var(--redbull); }
+  .driver-card.mercedes { --team-color: var(--mercedes); }
+  .driver-card.nocolor { --team-color: #555; }
+
+  .driver-card:hover { background: var(--f1-gray); }
+
+  .card-pos {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    line-height: 1;
+  }
+
+  .card-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.06);
+    color: var(--team-color, #888);
+    border: 1px solid var(--team-color, #333);
+  }
+
+  .card-badge.hot {
+    background: rgba(232,0,45,0.15);
+    color: var(--f1-red);
+    border-color: var(--f1-red);
+  }
+
+  .card-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--f1-white);
+    line-height: 1;
+  }
+
+  .card-team {
+    font-size: 11px;
+    color: var(--f1-muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .card-odd-block {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--f1-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .card-main-odd {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--f1-white);
+    line-height: 1;
+  }
+
+  .card-main-odd .prev {
+    font-size: 14px;
+    color: var(--f1-muted);
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-left: 6px;
+  }
+
+  .card-odd-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--f1-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .card-sub-odds {
+    text-align: right;
+  }
+
+  .sub-odd-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .sub-odd-label {
+    color: var(--f1-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .sub-odd-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--f1-text);
+  }
+
+  .card-change {
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .change-up { color: #4CAF50; }
+  .change-down { color: #F44336; }
+  .change-same { color: var(--f1-muted); }
+
+  /* ─── CONSTRUCTORS ─── */
+  .constructors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .constructor-card {
+    background: var(--f1-carbon);
+    padding: 18px 16px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--team-color, var(--f1-line));
+  }
+
+  .constructor-card.mclaren { --team-color: var(--mclaren); }
+  .constructor-card.ferrari { --team-color: var(--ferrari); }
+  .constructor-card.redbull { --team-color: var(--redbull); }
+  .constructor-card.mercedes { --team-color: var(--mercedes); }
+
+  .cons-logo-bar {
+    width: 24px;
+    height: 4px;
+    background: var(--team-color);
+    margin-bottom: 10px;
+  }
+
+  .cons-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--f1-white);
+  }
+
+  .cons-driver {
+    font-size: 11px;
+    color: var(--f1-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .cons-pts {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--team-color);
+    margin-top: 6px;
+  }
+
+  .cons-odd-area {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--f1-line);
+  }
+
+  .cons-odd {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--f1-white);
+    line-height: 1;
+  }
+
+  .cons-odd .prev {
+    font-size: 13px;
+    color: var(--f1-muted);
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-left: 6px;
+  }
+
+  .cons-change {
+    font-size: 10px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ─── F1 HISTORY TABLE ─── */
+  .history-table-wrap {
+    background: var(--f1-carbon);
+    overflow-x: auto;
+  }
+
+  table.history {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  table.history th {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--f1-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--f1-line);
+    white-space: nowrap;
+  }
+
+  table.history td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    color: var(--f1-text);
+  }
+
+  table.history tr:last-child td { border-bottom: none; }
+  table.history tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .team-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  .pill {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .pill-1 { background: rgba(212,175,55,0.2); color: var(--gold); border: 1px solid rgba(212,175,55,0.4); }
+  .pill-2 { background: rgba(168,169,173,0.15); color: var(--silver); border: 1px solid rgba(168,169,173,0.3); }
+  .pill-3 { background: rgba(205,127,50,0.15); color: var(--bronze); border: 1px solid rgba(205,127,50,0.3); }
+  .pill-4 { background: rgba(255,255,255,0.05); color: #666; border: 1px solid #333; }
+  .pill-6 { background: rgba(255,255,255,0.03); color: #555; border: 1px solid #2a2a2a; }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-fill {
+    height: 4px;
+    background: var(--team-color, #444);
+    border-radius: 2px;
+    min-width: 4px;
+    transition: width 0.3s;
+  }
+
+  .score-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* ─── COLOR BETS ─── */
+  .bets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .bet-card {
+    background: var(--f1-carbon);
+    padding: 16px;
+    position: relative;
+  }
+
+  .bet-category {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--f1-muted);
+    margin-bottom: 6px;
+  }
+
+  .bet-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    text-transform: uppercase;
+    color: var(--f1-white);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  .bet-sub {
+    font-size: 11px;
+    color: var(--f1-muted);
+    margin-top: 4px;
+  }
+
+  .bet-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--f1-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bet-odd-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--f1-white);
+  }
+
+  .bet-odd-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--f1-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ─── CHOQUE TABLE ─── */
+  .choque-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--f1-carbon);
+    padding: 14px;
+  }
+
+  .choque-item {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .choque-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--f1-text);
+    letter-spacing: 0.5px;
+  }
+
+  .choque-odd {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--f1-white);
+    margin-top: 4px;
+  }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: var(--f1-carbon);
+    border-top: 1px solid var(--f1-line);
+    padding: 20px 40px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--f1-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .footer-disclaimer {
+    font-size: 10px;
+    color: #555;
+    max-width: 400px;
+    line-height: 1.4;
+  }
+
+  /* ─── ANIMS ─── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .driver-card, .constructor-card, .bet-card {
+    animation: fadeSlideIn 0.4s ease both;
+  }
+
+  .driver-card:nth-child(1) { animation-delay: 0.05s; }
+  .driver-card:nth-child(2) { animation-delay: 0.10s; }
+  .driver-card:nth-child(3) { animation-delay: 0.15s; }
+  .driver-card:nth-child(4) { animation-delay: 0.20s; }
+  .driver-card:nth-child(5) { animation-delay: 0.25s; }
+  .driver-card:nth-child(6) { animation-delay: 0.30s; }
+  .driver-card:nth-child(7) { animation-delay: 0.35s; }
+  .driver-card:nth-child(8) { animation-delay: 0.40s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .drivers-grid { grid-template-columns: repeat(2, 1fr); }
+    .constructors-grid { grid-template-columns: repeat(2, 1fr); }
+    .bets-grid { grid-template-columns: 1fr; }
+    .choque-grid { grid-template-columns: repeat(2, 1fr); }
+    .header-top { padding: 16px 20px; }
+    .header-banner { padding: 10px 20px; }
+    .main { padding: 24px 20px; }
+    .site-footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SITE HEADER ─── -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo-area">
+      <div class="logo-icon"><span>FP</span></div>
+      <div class="logo-text">
+        <h1>Fórmula <span>Playboy</span></h1>
+        <p>Official Betting Guide · Austin Edition</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="round">Temporada 2025 · Fecha especial</div>
+      <div class="venue">Gran Premio de Austin</div>
+      <div class="country">🇺🇸 Circuit of the Americas · Texas, USA</div>
+    </div>
+  </div>
+  <div class="header-banner">
+    <div class="banner-stat">
+      <span class="label">Pilotos</span>
+      <span class="value">8</span>
+    </div>
+    <div class="banner-sep"></div>
+    <div class="banner-stat">
+      <span class="label">Lider campeonato</span>
+      <span class="value">ROMÁN — 25 pts</span>
+    </div>
+    <div class="banner-sep"></div>
+    <div class="banner-stat">
+      <span class="label">Constructor líder</span>
+      <span class="value">RED BULL — 27 pts</span>
+    </div>
+    <div class="banner-sep"></div>
+    <div class="banner-stat">
+      <span class="label">Cuotas base</span>
+      <span class="value">F1 Real 2020–2024</span>
+    </div>
+    <div class="live-pill">Apuestas abiertas</div>
+  </div>
+</header>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <!-- DRIVERS -->
+  <div class="section-header">
+    <span class="section-tag">Pilotos — Favoritos para la victoria</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="drivers-grid">
+
+    <!-- ROMÁN -->
+    <div class="driver-card redbull">
+      <div class="card-pos">1</div>
+      <div class="card-badge">Campeonato · 25 pts</div>
+      <div class="card-name">Román</div>
+      <div class="card-team">Red Bull Racing</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">2.10 <span class="prev">1.75</span></div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">1.55</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">1.20</span></div>
+        </div>
+      </div>
+      <div class="card-change change-down">▼ RB cayó a 3° en F1 2024</div>
+    </div>
+
+    <!-- FACU -->
+    <div class="driver-card mercedes">
+      <div class="card-pos">2</div>
+      <div class="card-badge">Campeonato · 22 pts</div>
+      <div class="card-name">Facu</div>
+      <div class="card-team">Mercedes-AMG</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">2.80 <span class="prev">2.50</span></div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">1.75</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">1.30</span></div>
+        </div>
+      </div>
+      <div class="card-change change-down">▼ Mercedes fue 4° en F1 2024</div>
+    </div>
+
+    <!-- GINO -->
+    <div class="driver-card mclaren">
+      <div class="card-pos">3</div>
+      <div class="card-badge hot">Escudería del momento 🔥</div>
+      <div class="card-name">Gino</div>
+      <div class="card-team">McLaren F1 Team</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">3.50 <span class="prev">5.00</span></div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">2.10</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">1.50</span></div>
+        </div>
+      </div>
+      <div class="card-change change-up">▲ McLaren campeón F1 2024</div>
+    </div>
+
+    <!-- GRIMI -->
+    <div class="driver-card ferrari">
+      <div class="card-pos">4</div>
+      <div class="card-badge hot">Resurgimiento Ferrari 🔥</div>
+      <div class="card-name">Grimi</div>
+      <div class="card-team">Scuderia Ferrari</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">4.50 <span class="prev">7.50</span></div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">2.80</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">1.90</span></div>
+        </div>
+      </div>
+      <div class="card-change change-up">▲ Ferrari 2° en F1 2024</div>
+    </div>
+
+    <!-- JUANCHI -->
+    <div class="driver-card nocolor">
+      <div class="card-pos">5</div>
+      <div class="card-badge">4 pts</div>
+      <div class="card-name">Juanchi</div>
+      <div class="card-team">Largo plazo</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">18.00</div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">12.00</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">6.00</span></div>
+        </div>
+      </div>
+      <div class="card-change change-same">— Sin cambio</div>
+    </div>
+
+    <!-- TINCHO -->
+    <div class="driver-card nocolor">
+      <div class="card-pos">6</div>
+      <div class="card-badge">2 pts</div>
+      <div class="card-name">Tincho</div>
+      <div class="card-team">Punto de honor</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">28.00</div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">18.00</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">9.00</span></div>
+        </div>
+      </div>
+      <div class="card-change change-same">— Sin cambio</div>
+    </div>
+
+    <!-- ANDY -->
+    <div class="driver-card nocolor">
+      <div class="card-pos">7</div>
+      <div class="card-badge">0 pts</div>
+      <div class="card-name">Andy</div>
+      <div class="card-team">Viene de cero</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">35.00</div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">22.00</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">12.00</span></div>
+        </div>
+      </div>
+      <div class="card-change change-same">— Sin cambio</div>
+    </div>
+
+    <!-- ESTEBAN -->
+    <div class="driver-card nocolor">
+      <div class="card-pos">8</div>
+      <div class="card-badge">0 pts</div>
+      <div class="card-name">Esteban</div>
+      <div class="card-team">Viene de cero</div>
+      <div class="card-odd-block">
+        <div>
+          <div class="card-main-odd">35.00</div>
+          <div class="card-odd-label">Cuota victoria</div>
+        </div>
+        <div class="card-sub-odds">
+          <div class="sub-odd-row"><span class="sub-odd-label">Podio</span><span class="sub-odd-val">22.00</span></div>
+          <div class="sub-odd-row"><span class="sub-odd-label">Top 5</span><span class="sub-odd-val">12.00</span></div>
+        </div>
+      </div>
+      <div class="card-change change-same">— Sin cambio</div>
+    </div>
+
+  </div>
+
+  <!-- CONSTRUCTORS -->
+  <div class="section-header">
+    <span class="section-tag">Constructores</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="constructors-grid">
+
+    <div class="constructor-card mclaren">
+      <div class="cons-logo-bar"></div>
+      <div class="cons-name">McLaren</div>
+      <div class="cons-driver">Gino · 14 pts campeonato</div>
+      <div class="cons-pts">🏆 Campeón F1 2024 · Back-to-back</div>
+      <div class="cons-odd-area">
+        <div class="cons-odd">2.20 <span class="prev">5.50</span></div>
+        <div class="cons-change change-up">▲ Gran salto — Campeón real</div>
+      </div>
+    </div>
+
+    <div class="constructor-card ferrari">
+      <div class="cons-logo-bar"></div>
+      <div class="cons-name">Ferrari</div>
+      <div class="cons-driver">Grimi · 11 pts campeonato</div>
+      <div class="cons-pts">🔥 2° en F1 2024 — En ascenso</div>
+      <div class="cons-odd-area">
+        <div class="cons-odd">2.80 <span class="prev">8.00</span></div>
+        <div class="cons-change change-up">▲ Gran salto — Resurgimiento</div>
+      </div>
+    </div>
+
+    <div class="constructor-card redbull">
+      <div class="cons-logo-bar"></div>
+      <div class="cons-name">Red Bull</div>
+      <div class="cons-driver">Román · 25 pts campeonato</div>
+      <div class="cons-pts">Campeón local · 3° en F1 2024</div>
+      <div class="cons-odd-area">
+        <div class="cons-odd">3.50 <span class="prev">1.65</span></div>
+        <div class="cons-change change-down">▼ Baja — Cayó posiciones F1</div>
+      </div>
+    </div>
+
+    <div class="constructor-card mercedes">
+      <div class="cons-logo-bar"></div>
+      <div class="cons-name">Mercedes</div>
+      <div class="cons-driver">Facu · 22 pts campeonato</div>
+      <div class="cons-pts">3 años sin campeonato F1</div>
+      <div class="cons-odd-area">
+        <div class="cons-odd">4.50 <span class="prev">2.10</span></div>
+        <div class="cons-change change-down">▼ Baja — 4° en F1 2024</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- F1 HISTORY TABLE -->
+  <div class="section-header">
+    <span class="section-tag">Base de datos — F1 Real 2020–2024</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="history-table-wrap">
+    <table class="history">
+      <thead>
+        <tr>
+          <th>Constructor</th>
+          <th>2020</th>
+          <th>2021</th>
+          <th>2022</th>
+          <th>2023</th>
+          <th>2024</th>
+          <th>Score</th>
+          <th>Tendencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="team-dot" style="background:var(--mclaren)"></span><strong>McLaren</strong></td>
+          <td><span class="pill pill-3">3°</span></td>
+          <td><span class="pill pill-3">3°</span></td>
+          <td><span class="pill pill-4">4°</span></td>
+          <td><span class="pill pill-2">2°</span></td>
+          <td><span class="pill pill-1">🏆 1°</span></td>
+          <td>
+            <div class="score-bar">
+              <div class="score-fill" style="width:92px; background:var(--mclaren)"></div>
+              <span class="score-num" style="color:var(--mclaren)">92</span>
+            </div>
+          </td>
+          <td><span class="change-up" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px;">↑ EN ASCENSO</span></td>
+        </tr>
+        <tr>
+          <td><span class="team-dot" style="background:var(--ferrari)"></span><strong>Ferrari</strong></td>
+          <td><span class="pill pill-6">6°</span></td>
+          <td><span class="pill pill-3">3°</span></td>
+          <td><span class="pill pill-2">2°</span></td>
+          <td><span class="pill pill-3">3°</span></td>
+          <td><span class="pill pill-2">2°</span></td>
+          <td>
+            <div class="score-bar">
+              <div class="score-fill" style="width:85px; background:var(--ferrari)"></div>
+              <span class="score-num" style="color:var(--ferrari)">85</span>
+            </div>
+          </td>
+          <td><span class="change-up" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px;">↑ RESURGIMIENTO</span></td>
+        </tr>
+        <tr>
+          <td><span class="team-dot" style="background:var(--redbull)"></span><strong>Red Bull</strong></td>
+          <td><span class="pill pill-2">2°</span></td>
+          <td><span class="pill pill-2">2°</span></td>
+          <td><span class="pill pill-1">🏆 1°</span></td>
+          <td><span class="pill pill-1">🏆 1°</span></td>
+          <td><span class="pill pill-3">3°</span></td>
+          <td>
+            <div class="score-bar">
+              <div class="score-fill" style="width:88px; background:var(--redbull)"></div>
+              <span class="score-num" style="color:var(--redbull)">88</span>
+            </div>
+          </td>
+          <td><span class="change-down" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px;">↓ EN DECLIVE</span></td>
+        </tr>
+        <tr>
+          <td><span class="team-dot" style="background:var(--mercedes)"></span><strong>Mercedes</strong></td>
+          <td><span class="pill pill-1">🏆 1°</span></td>
+          <td><span class="pill pill-1">🏆 1°</span></td>
+          <td><span class="pill pill-3">3°</span></td>
+          <td><span class="pill pill-2">2°</span></td>
+          <td><span class="pill pill-4">4°</span></td>
+          <td>
+            <div class="score-bar">
+              <div class="score-fill" style="width:78px; background:var(--mercedes)"></div>
+              <span class="score-num" style="color:var(--mercedes)">78</span>
+            </div>
+          </td>
+          <td><span class="change-down" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px;">↓ EN CAÍDA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COLOR BETS -->
+  <div class="section-header">
+    <span class="section-tag">Apuestas de color</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="bets-grid">
+
+    <div class="bet-card">
+      <div class="bet-category">Incidente · Carrera</div>
+      <div class="bet-name">Safety Car durante la carrera</div>
+      <div class="bet-sub">Al menos un Safety Car en cualquier vuelta</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">1.55</div></div>
+        <div class="bet-odd-desc">Sí entra<br>No: 2.20</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Incidente · Vuelta 1</div>
+      <div class="bet-name">Abandono en la primera vuelta</div>
+      <div class="bet-sub">Algún piloto no completa la vuelta de arranque</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">3.20</div></div>
+        <div class="bet-odd-desc">Sí ocurre<br>No: 1.30</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Drama · Post-carrera</div>
+      <div class="bet-name">¿Quién llora en el podio? 😭</div>
+      <div class="bet-sub">Lágrimas de alegría, bronca o angustia</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">3.00</div></div>
+        <div class="bet-odd-desc">Sí hay llanto<br>No: 1.35</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Resultado · Campeonato</div>
+      <div class="bet-name">Facu arrebata el liderato a Román</div>
+      <div class="bet-sub">Facu termina más arriba que Román en la carrera</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">3.00</div></div>
+        <div class="bet-odd-desc">Facu arriba<br>Román arriba: 1.50</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Incidente · Safety</div>
+      <div class="bet-name">Bandera roja — carrera detenida</div>
+      <div class="bet-sub">Interrupción total de la carrera en cualquier momento</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">6.00</div></div>
+        <div class="bet-odd-desc">Sí ocurre<br>No: 1.10</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Sorpresa · Fondo de grilla</div>
+      <div class="bet-name">Tincho / Andy / Esteban en Top 5</div>
+      <div class="bet-sub">Alguno de los últimos 3 del campeonato entra a los primeros 5</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">9.00</div></div>
+        <div class="bet-odd-desc">Sí ocurre<br>No: 1.05</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Drama · Incidente</div>
+      <div class="bet-name">Protesta o reclamo post-carrera</div>
+      <div class="bet-sub">Pelea verbal, queja oficial o drama en parc fermé</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">4.50</div></div>
+        <div class="bet-odd-desc">Sí ocurre<br>No: 1.20</div>
+      </div>
+    </div>
+
+    <div class="bet-card">
+      <div class="bet-category">Duelo · Los líderes</div>
+      <div class="bet-name">Incidente entre Román y Facu</div>
+      <div class="bet-sub">Los dos líderes del campeonato se tocan o chocan</div>
+      <div class="bet-footer">
+        <div><div class="bet-odd-big">14.00</div></div>
+        <div class="bet-odd-desc">Sí ocurre<br>No: 1.02</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PRIMER CHOQUE -->
+  <div class="section-header">
+    <span class="section-tag">¿Quién da el primer choque?</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="choque-grid">
+    <div class="choque-item">
+      <div class="choque-name">Tincho</div>
+      <div class="choque-odd" style="color:var(--f1-red)">3.20</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Andy</div>
+      <div class="choque-odd" style="color:var(--f1-red)">3.50</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Esteban</div>
+      <div class="choque-odd">3.80</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Juanchi</div>
+      <div class="choque-odd">4.50</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Grimi</div>
+      <div class="choque-odd">5.00</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Gino</div>
+      <div class="choque-odd">6.00</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Facu</div>
+      <div class="choque-odd">9.00</div>
+    </div>
+    <div class="choque-item">
+      <div class="choque-name">Román</div>
+      <div class="choque-odd">12.00</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  <div class="footer-left">
+    Fórmula Playboy © 2025 · Gran Premio de Austin<br>
+    Cuotas ajustadas · F1 Real 2020–2024
+  </div>
+  <div class="footer-disclaimer">
+    Las cuotas reflejan probabilidades estimadas en base al campeonato local y al rendimiento real de las escuderías en F1 2020–2024. A menor cuota, mayor favorito. Cuota 2.10 = apostás $100, cobrás $210. Apostar con responsabilidad.
+  </div>
+</footer>
+
+</body>
+</html>
